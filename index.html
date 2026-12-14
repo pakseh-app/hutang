@@ -46,9 +46,28 @@
     <h1>Silahkan Update Dulu Aplikasinya</h1>
     <p>Aplikasi Angsuran versi terbaru sudah tersedia.</p>
     <p>Klik tombol download di bawah ini untuk memperbarui aplikasi Anda.</p>
-    <a class="btn" href="https://drive.google.com/file/d/122MgiReUzarIsIbH6RN3XY1OGog2tqzH/view?usp=drivesdk" target="_blank" rel="noopener">
+    <a class="btn" href="https://drive.google.com/uc?export=download&id=122MgiReUzarIsIbH6RN3XY1OGog2tqzH" target="_blank" rel="noopener">
       <span class="arrow">⬇️</span> DOWNLOAD
     </a>
+    <p class="note">Kalau tombol download tidak bisa diklik,<br>salin link di bawah ini lalu tempel di browser:</p>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <input id="link" readonly value="https://drive.google.com/file/d/122MgiReUzarIsIbH6RN3XY1OGog2tqzH/view?usp=drivesdk"
+        style="flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:13px;">
+      <button id="salin" onclick="salinLink()"
+        style="padding:12px 18px;border:none;border-radius:12px;background:#fff;color:#0e6b4a;font-weight:800;font-size:15px;cursor:pointer;">📋 Salin Link</button>
+    </div>
+    <p id="tersalin" class="note" style="display:none;color:#ffe082;font-weight:700;">✅ Link tersalin, tempel di browser ya.</p>
+    <script>
+      function salinLink(){
+        var i=document.getElementById('link');
+        i.select(); i.setSelectionRange(0,99999);
+        function ok(){ document.getElementById('tersalin').style.display='block';
+          document.getElementById('salin').textContent='✅ Tersalin'; }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(i.value).then(ok).catch(function(){ document.execCommand('copy'); ok(); });
+        } else { document.execCommand('copy'); ok(); }
+      }
+    </script>
     <p class="note">Setelah download selesai, pasang file aplikasinya.<br>Kalau HP meminta izin, pilih izinkan install.<br>Data Anda tetap aman, tidak hilang.</p>
     <p class="brand">by.<b>pakseh</b></p>
   </div>
